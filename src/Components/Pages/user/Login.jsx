@@ -166,7 +166,16 @@ export default function Login() {
       if (response?.data?.username) {
         startAuthSession();
         sessionStorage.removeItem("sso_redirect_in_progress");
-        GetUserLogin(response.data);
+        function formatName(name) {
+          return name.toLowerCase().replace(/[^a-z0-9]/g, "");
+        }
+        const user_name = formatName(response?.data?.name);
+        const login_users = {
+          name: user_name,
+          email: response?.data?.email,
+          username: response?.data?.username,
+        };
+        GetUserLogin(login_users);
       }
     } catch (err) {
       const status = err?.response?.status;
